@@ -7,7 +7,7 @@
 <!-- TEMPLATE: Replace all [BRACKETED] placeholders. Keep classes, structure, and the script block intact.
      Duplicate .concept, .quiz-q, .annotation, .predict, li, dt/dd blocks as needed.
      PHASE 1 (before coding): fill header, status, summary, plan, concepts, predictions, glossary. Leave #phase2 hidden.
-     PHASE 2 (after coding): set .status to done, remove meta refresh, answer predictions, fill quiz + try-it, unhide #phase2 (remove the hidden attribute), hide/remove #phase2-placeholder. -->
+     PHASE 2 (after coding): edit a draft copy and move it over this file once, so the open tab never loads a half-finished page. Set .status to done, remove meta refresh, answer predictions, fill quiz + try-it, unhide #phase2 (remove the hidden attribute), hide/remove #phase2-placeholder. -->
 <title>[LESSON TITLE]</title>
 <style>
   :root {
@@ -166,12 +166,12 @@ spans for highlighting. Escape &lt; &gt; &amp; in the code.]</code></pre>
     <h2>Check your understanding</h2>
 
     <!-- Duplicate .quiz-q per question (3-5 total). Put data-correct="true" on exactly one option.
-         Each option's data-fb explains why it's right or wrong. -->
+         Each option's .fb span explains why it's right or wrong. Quotes are fine there; escape &lt; &gt; &amp;. -->
     <div class="quiz-q">
       <p class="question">1. [Question referencing the actual code, e.g. "What does get_user(None) in services/users.py return after our change?"]</p>
-      <button class="opt" data-fb="[Why this is wrong.]" onclick="answer(this)">[Option A]</button>
-      <button class="opt" data-correct="true" data-fb="[Why this is right.]" onclick="answer(this)">[Option B]</button>
-      <button class="opt" data-fb="[Why this is wrong.]" onclick="answer(this)">[Option C]</button>
+      <button class="opt" onclick="answer(this)">[Option A]<span class="fb" hidden>[Why this is wrong.]</span></button>
+      <button class="opt" data-correct="true" onclick="answer(this)">[Option B]<span class="fb" hidden>[Why this is right.]</span></button>
+      <button class="opt" onclick="answer(this)">[Option C]<span class="fb" hidden>[Why this is wrong.]</span></button>
       <div class="feedback"></div>
     </div>
 
@@ -180,7 +180,7 @@ spans for highlighting. Escape &lt; &gt; &amp; in the code.]</code></pre>
 
   <section class="tryit">
     <h2>Try it yourself</h2>
-    <p>[One small, safe, concrete exercise in this repo, with exact file and line to change, what to observe, and how to undo it (e.g. git checkout -- path/to/file).]</p>
+    <p>[One small, safe, concrete exercise in this repo, with exact file and line to change, what to observe, and how to undo it by reversing that one edit (e.g. "change 20 back to 10 on line 14"). Never suggest git checkout, restore, reset, or stash: the task's changes may be uncommitted and would be lost.]</p>
   </section>
 
   </div><!-- /#phase2 -->
@@ -200,7 +200,25 @@ function toggleAnn(btn) {
   var ann = btn.closest('.codeblock').querySelector('.annotations');
   ann.classList.toggle('open');
   btn.textContent = ann.classList.contains('open') ? 'Hide line notes' : 'Show line notes';
+  saveOpenNotes();
 }
+// Remember which line notes are open so the auto-refresh doesn't close them.
+var notesKey = 'open-notes:' + location.pathname;
+function saveOpenNotes() {
+  var open = [];
+  document.querySelectorAll('.annotations').forEach(function (a, i) {
+    if (a.classList.contains('open')) open.push(i);
+  });
+  try { sessionStorage.setItem(notesKey, JSON.stringify(open)); } catch (e) {}
+}
+(function restoreOpenNotes() {
+  var open = [];
+  try { open = JSON.parse(sessionStorage.getItem(notesKey)) || []; } catch (e) {}
+  var blocks = document.querySelectorAll('.annotations');
+  open.forEach(function (i) {
+    if (blocks[i]) toggleAnn(blocks[i].closest('.codeblock').querySelector('.codehead button'));
+  });
+})();
 var answered = 0, correct = 0;
 function answer(btn) {
   var q = btn.closest('.quiz-q');
@@ -215,7 +233,7 @@ function answer(btn) {
     else if (o === btn) o.classList.add('incorrect');
   });
   var fb = q.querySelector('.feedback');
-  fb.textContent = (isRight ? 'Correct! ' : 'Not quite. ') + btn.dataset.fb;
+  fb.textContent = (isRight ? 'Correct! ' : 'Not quite. ') + btn.querySelector('.fb').textContent;
   fb.classList.add('show', isRight ? 'good' : 'bad');
   var total = document.querySelectorAll('.quiz-q').length;
   if (answered === total) {

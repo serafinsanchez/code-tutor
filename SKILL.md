@@ -27,9 +27,11 @@ Do this right after you've formed your plan, before your first edit.
 - The stack: check `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Gemfile`, framework configs. Note languages, frameworks, test tools.
 - The current code you're about to change. This is your Phase 1 teaching material — the "before" picture exists even though the "after" doesn't yet.
 
+**Keep secrets out.** Never excerpt `.env` files, credentials, keys, or customer data. If a line you need contains a secret, replace the value with `"<redacted>"`. Lessons can end up committed or shared.
+
 **Choose 2 to 4 teaching concepts** a beginner needs to understand this specific work. Rank by (a) how central to the task, (b) how likely they'll see it again. Depth over coverage. Skip anything the task doesn't touch.
 
-**Build the page** from `assets/lesson-template.html` (read it; it's self-contained, no CDN, works offline; keep classes, structure, and the script block intact). Phase 1 fills in:
+**Build the page** by copying `assets/lesson-template.html` into `.lessons/` (see commands below), then editing the placeholders in the copy. Don't retype the template: its CSS and script never change, and regenerating them delays the lesson. It's self-contained and works offline; keep classes, structure, and the script block intact. Phase 1 fills in:
 
 1. **Header** — specific title ("How We're Adding Pagination to the Orders API", never "Learning Python"), date, stack badges.
 2. **Status banner** — keep the template's `.status` banner set to "Agent is working — this page refreshes itself. The quiz and final code appear when the task is done." Keep the `<meta http-equiv="refresh" content="30">` tag so the open tab picks up your Phase 2 update automatically.
@@ -41,30 +43,39 @@ Do this right after you've formed your plan, before your first edit.
 
 Leave the template's quiz and try-it sections in place but inside the `#phase2` container, which starts hidden with the "coming when the task finishes" placeholder visible.
 
-**Save and open** (see commands below), then start the actual coding task. Tell the user in one sentence that the lesson is open and covers X while you work.
+**Open it** (see commands below), then start the actual coding task. Tell the user in one sentence that the lesson is open and covers X while you work.
 
-### Phase 2 — After coding: update the same file
+### Phase 2 — After coding: update the lesson in one step
 
-When the task is done, edit the same HTML file:
+The open tab reloads every 30 seconds, so it can load the page between two of your edits. If the refresh tag is already gone at that moment, the tab is stuck on a half-finished lesson. Make all Phase 2 edits on a draft copy, then move it over the original once:
+
+```bash
+cp ".lessons/<filename>.html" ".lessons/<filename>.draft.html"
+# make every Phase 2 edit in the draft, then:
+mv -f ".lessons/<filename>.draft.html" ".lessons/<filename>.html"
+```
+
+In the draft:
 
 - Flip the status banner to done state (template docs show how: add class `done`, change text to "Task complete — final code, quiz, and exercise below"). Remove the `<meta http-equiv="refresh">` tag.
 - Update any concept code excerpts where the final code differs meaningfully from what you predicted, or add a short "what changed" note under them. Don't rewrite sections that are still accurate.
 - Answer the "While you read" prediction prompts inline.
 - Fill and unhide `#phase2`:
-  - **Quiz** — 3 to 5 multiple-choice questions with instant feedback (template JS handles it). Questions must reference the actual final code, not textbook trivia. Each wrong answer's feedback explains why it's wrong.
-  - **Try it yourself** — one small, safe exercise in this repo with exact file and line, what to observe, and how to undo it.
+  - **Quiz** — 3 to 5 multiple-choice questions with instant feedback (template JS handles it). Questions must reference the actual final code, not textbook trivia. Each wrong answer's feedback (the `.fb` span inside the option) explains why it's wrong. Vary which option is correct.
+  - **Try it yourself** — one small, safe exercise in this repo with exact file and line, what to observe, and how to undo it by reversing that one edit ("change 20 back to 10"). Never suggest `git checkout`, `restore`, `reset`, or `stash` as the undo: your changes are often still uncommitted, and those commands would delete them.
 - Add any new glossary terms.
 
-Do not open the file again; the meta refresh already updated their tab. Just mention the lesson is now complete.
+Do not open the file again after the move; the meta refresh already updated their tab. Just mention the lesson is now complete.
 
-If the task is very long-running, you may optionally do a mid-task update (append a progress note under the plan) but never let lesson updates slow the real work materially.
+If the task is very long-running, you may optionally do a mid-task update (append a progress note under the plan, keeping the refresh tag) but never let lesson updates slow the real work materially.
 
-## Save and open commands
+## Copy and open commands
 
-Save to `.lessons/` in the repo root, filename `YYYY-MM-DD-HHMM-<short-task-slug>.html`:
+Lessons go in `.lessons/` in the repo root, filename `YYYY-MM-DD-HHMM-<short-task-slug>.html`. `<skill-dir>` is the folder containing this SKILL.md:
 
 ```bash
 mkdir -p .lessons
+cp "<skill-dir>/assets/lesson-template.html" ".lessons/<filename>.html"
 ```
 
 If the repo has a `.gitignore` without `.lessons/`, append it (mention this to the user once).
@@ -93,7 +104,8 @@ At the start of any substantive coding task, use the code-tutor skill: generate 
 ## Quality bar (self-check)
 
 - Was the page open in the browser before your first code edit? If not, you missed the point.
-- Does every code block show a real path from this repo? No invented code.
+- Does every code block show a real path from this repo? No invented code, no secrets.
+- Can the user undo the exercise without losing any of the task's changes?
 - Could the quiz be answered without this task's code? If yes, rewrite it.
 - Under ~1500 words of prose. Beginners stop reading long pages.
 - Interactive elements intact: don't strip the `<script>` block, rename classes, or (in Phase 1) remove the meta refresh.
