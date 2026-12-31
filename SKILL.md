@@ -91,7 +91,7 @@ If the task is very long-running, you may optionally do a mid-task update (appen
 The fields are: concept, date last taught or reviewed, one-sentence meaning, where it appeared, lesson file.
 
 - Update it only after Phase 2 is in place, so unfinished lessons don't count as learned. Create it if it's missing.
-- Add a line for each new concept. For one you recapped, deepened, or quizzed, update the date on its existing line instead of adding another. If this lesson taught it in full, point the line at this lesson too. Match by meaning, not exact wording.
+- Add a line for each new concept. For one you recapped, deepened, or quizzed, update the date on its existing line instead of adding another. If this lesson taught it in full, replace the line's lesson file with this one. Match by meaning, not exact wording.
 - Name concepts by the general idea ("Default arguments"), not the task ("The page parameter"), so later lessons can recognize them.
 - If the user says they're confused by a concept or got its question wrong, add `shaky` after the date. Keep it after re-teaching, and remove it only once they say it makes sense. You can't see quiz answers, so never claim to know how they scored.
 - No secrets, same as the lesson.
