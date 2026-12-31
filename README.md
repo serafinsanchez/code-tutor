@@ -35,7 +35,7 @@ At the start of any substantive coding task, use the code-tutor skill: generate 
 ## What you get
 
 - **Phase 1 (before coding):** Plan, concept walkthroughs with real code excerpts, prediction prompts, glossary — opened in your browser while the agent works.
-- **Phase 2 (after coding):** Updated excerpts, answered predictions, quiz, and a safe "try it yourself" exercise in the repo.
+- **Phase 2 (after coding):** The final code with line notes, answered predictions, quiz, and a safe "try it yourself" exercise in the repo.
 
 Lessons are saved to `.lessons/` in the project root (the skill adds `.lessons/` to your `.gitignore` if the project has one).
 
