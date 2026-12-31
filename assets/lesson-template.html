@@ -84,6 +84,10 @@
              border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
   .predict .q { font-weight: 600; }
   .predict .a { color: var(--muted); margin-top: 6px; font-size: .9rem; }
+  .recap li { margin: 8px 0; }
+  .recap a { color: var(--accent); }
+  .review-tag { display: inline-block; color: var(--warn); border: 1px solid var(--warn); border-radius: 999px;
+                padding: 1px 10px; margin-bottom: 8px; font-size: .75rem; font-weight: 600; }
   .placeholder { border: 1px dashed var(--border); border-radius: 12px; padding: 24px;
                  text-align: center; color: var(--muted); margin-top: 36px; }
   @media (max-width: 600px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
@@ -116,6 +120,14 @@
       <li>[Step] — <code>[file]</code></li>
       <li>[Step] — <code>[file]</code></li>
     </ol>
+  </section>
+
+  <!-- RECAP: concepts from .lessons/memory.md that this task uses again. Delete this whole <section> if there are none. -->
+  <section class="recap">
+    <h2>You've seen this before</h2>
+    <ul>
+      <li><strong>[Concept]</strong>: [one-sentence reminder, then how it shows up in this task]. <a href="[earlier-lesson-filename.html]">Earlier lesson</a></li>
+    </ul>
   </section>
 
   <!-- ===== CONCEPT SECTION: duplicate this whole <section> per concept (2-4 total) ===== -->
@@ -188,6 +200,16 @@ spans for highlighting. Escape &lt; &gt; &amp; in the code.]</code></pre>
       <p class="question">1. [Question referencing the actual code, e.g. "What does get_user(None) in services/users.py return after our change?"]</p>
       <button class="opt" onclick="answer(this)">[Option A]<span class="fb" hidden>[Why this is wrong.]</span></button>
       <button class="opt" data-correct="true" onclick="answer(this)">[Option B]<span class="fb" hidden>[Why this is right.]</span></button>
+      <button class="opt" onclick="answer(this)">[Option C]<span class="fb" hidden>[Why this is wrong.]</span></button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- REVIEW QUESTION: 1-2 on concepts from .lessons/memory.md. Delete if there are none. -->
+    <div class="quiz-q">
+      <span class="review-tag">From an earlier lesson</span>
+      <p class="question">2. [Question on an earlier concept, checked against the code as it is now]</p>
+      <button class="opt" data-correct="true" onclick="answer(this)">[Option A]<span class="fb" hidden>[Why this is right.]</span></button>
+      <button class="opt" onclick="answer(this)">[Option B]<span class="fb" hidden>[Why this is wrong.]</span></button>
       <button class="opt" onclick="answer(this)">[Option C]<span class="fb" hidden>[Why this is wrong.]</span></button>
       <div class="feedback"></div>
     </div>

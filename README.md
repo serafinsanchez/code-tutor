@@ -37,7 +37,13 @@ At the start of any substantive coding task, use the code-tutor skill: generate 
 - **Phase 1 (before coding):** Plan, concept walkthroughs with real code excerpts, prediction prompts, glossary — opened in your browser while the agent works.
 - **Phase 2 (after coding):** The final code with line notes, answered predictions, quiz, and a safe "try it yourself" exercise in the repo.
 
+- **Lesson memory:** Concepts you've already covered get a one-line reminder instead of a full explanation, and come back later as review questions.
+
 Lessons are saved to `.lessons/` in the project root (the skill adds `.lessons/` to your `.gitignore` if the project has one).
+
+### Lesson memory
+
+`.lessons/memory.md` lists what you've learned in this project. The agent can't see your quiz answers, so tell it when something didn't click ("I missed the question on default arguments") and it will teach that concept again. Edit the file whenever you like, or delete it to start over.
 
 ## Contents
 

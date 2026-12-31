@@ -25,11 +25,14 @@ Do this right after you've formed your plan, before your first edit.
 - The task in one plain-English sentence.
 - Your plan: which files you'll touch, what you'll change, why.
 - The stack: check `package.json`, `requirements.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Gemfile`, framework configs. Note languages, frameworks, test tools.
+- What the user has already learned: read `.lessons/memory.md` if it exists (see "Lesson memory" below).
 - The current code you're about to change. This is your Phase 1 teaching material — the "before" picture exists even though the "after" doesn't yet.
 
 **Keep secrets out.** Never excerpt `.env` files, credentials, keys, or customer data. If a line you need contains a secret, replace the value with `"<redacted>"`. Lessons can end up committed or shared.
 
 **Choose 2 to 4 teaching concepts** a beginner needs to understand this specific work. Rank by (a) how central to the task, (b) how likely they'll see it again. Depth over coverage. Skip anything the task doesn't touch.
+
+If a concept is already in memory, don't teach it again from scratch. Give it one line in the template's "You've seen this before" section and spend the full concept sections on what's new. If everything central is already known, teach one of those concepts a level deeper. Concepts marked `shaky` are the exception: teach them in full again, with a different analogy, and leave them out of the "seen before" section. If the user's request says they're confused by a concept, treat it as `shaky` from the start.
 
 **Build the page** by copying `assets/lesson-template.html` into `.lessons/` (see commands below), then editing the placeholders in the copy. Don't retype the template: its CSS and script never change, and regenerating them delays the lesson. It's self-contained and works offline; keep classes, structure, and the script block intact. Phase 1 fills in:
 
@@ -37,9 +40,10 @@ Do this right after you've formed your plan, before your first edit.
 2. **Status banner** — keep the template's `.status` banner set to "Agent is working — this page refreshes itself. The quiz and final code appear when the task is done." Keep the `<meta http-equiv="refresh" content="30">` tag so the open tab picks up your Phase 2 update automatically.
 3. **What's happening** — 3 to 5 plain-English sentences: the goal, the files involved, the plan.
 4. **The plan** — the template's numbered `.plan` list: each step in beginner terms with the file it touches.
-5. **Concept sections** (one per concept), each with: a short beginner explanation, one everyday analogy, a real excerpt of the *current* code from the repo (file path in the block header, trimmed to 5-25 relevant lines), 3-6 line annotations via the template's `.annotation` rows, and a "why this way?" note about the upcoming decision or trade-off.
-6. **While you read** — 2 or 3 prediction prompts ("Before the update arrives: what do you think happens if page is 0? Scroll down later to check."). These give the user something active to do while waiting.
-7. **Glossary** — every jargon term used, one sentence each, alphabetized.
+5. **You've seen this before**: one line per known concept this task uses again: a reminder, how it shows up here, and a link to the earlier lesson if that file still exists. Delete the section if there are none.
+6. **Concept sections** (one per concept), each with: a short beginner explanation, one everyday analogy, a real excerpt of the *current* code from the repo (file path in the block header, trimmed to 5-25 relevant lines), 3-6 line annotations via the template's `.annotation` rows, and a "why this way?" note about the upcoming decision or trade-off.
+7. **While you read** — 2 or 3 prediction prompts ("Before the update arrives: what do you think happens if page is 0? Scroll down later to check."). These give the user something active to do while waiting.
+8. **Glossary** — every jargon term used, one sentence each, alphabetized.
 
 Leave the template's final code, quiz, and try-it sections in place but inside the `#phase2` container, which starts hidden with the "coming when the task finishes" placeholder visible.
 
@@ -63,12 +67,34 @@ In the draft:
 - Fill and unhide `#phase2`, and delete `#phase2-placeholder`:
   - **The final code**: the new or changed code that matters most, copied from the files as they are now, with real paths, line numbers, and line notes. Trim each block to about 25 lines and use 3 blocks at most. Always include this, even when the concept excerpts didn't change.
   - **Quiz** — 3 to 5 multiple-choice questions with instant feedback (template JS handles it). Questions must reference the actual final code, not textbook trivia. Each wrong answer's feedback (the `.fb` span inside the option) explains why it's wrong. Vary which option is correct.
+  - **Review questions**: if memory has concepts from earlier lessons, add 1 or 2 extra questions on them with the "From an earlier lesson" tag. Skip concepts this lesson teaches in full. Pick `shaky` ones first, then the ones with the oldest date. Read the code they refer to first, because it may have changed since. Delete the review block if there are none.
   - **Try it yourself** — one small, safe exercise in this repo with exact file and line, what to observe, and how to undo it by reversing that one edit ("change 20 back to 10"). Never suggest `git checkout`, `restore`, `reset`, or `stash` as the undo: your changes are often still uncommitted, and those commands would delete them.
 - Add any new glossary terms.
 
 Do not open the file again after the move; the meta refresh already updated their tab. Just mention the lesson is now complete.
 
+Then update `.lessons/memory.md`.
+
 If the task is very long-running, you may optionally do a mid-task update (append a progress note under the plan, keeping the refresh tag) but never let lesson updates slow the real work materially.
+
+## Lesson memory
+
+`.lessons/memory.md` lists the concepts this user has been taught in this repo, so lessons build on each other. The user can read it too, so keep it plain. One line per concept:
+
+```markdown
+# What you've learned so far
+
+- **Default arguments** | 2026-03-14 | A value a function uses when the caller leaves one out. | `api/orders.py`, `list_orders` | 2026-03-14-0930-orders-pagination.html
+- **HTTP status codes** | 2026-03-02 | shaky | A number that says how a web request went. | `api/errors.py`, `not_found` | 2026-03-02-1615-missing-orders.html
+```
+
+The fields are: concept, date last taught or reviewed, one-sentence meaning, where it appeared, lesson file.
+
+- Update it only after Phase 2 is in place, so unfinished lessons don't count as learned. Create it if it's missing.
+- Add a line for each new concept. For one you recapped, deepened, or quizzed, update the date on its existing line instead of adding another. If this lesson taught it in full, replace the line's lesson file with this one. Match by meaning, not exact wording.
+- Name concepts by the general idea ("Default arguments"), not the task ("The page parameter"), so later lessons can recognize them.
+- If the user says they're confused by a concept or got its question wrong, add `shaky` after the date. Keep it after re-teaching, and remove it only once they say it makes sense. You can't see quiz answers, so never claim to know how they scored.
+- No secrets, same as the lesson.
 
 ## Copy and open commands
 
@@ -107,7 +133,8 @@ At the start of any substantive coding task, use the code-tutor skill: generate 
 - Was the page open in the browser before your first code edit? If not, you missed the point.
 - Does every code block show a real path from this repo? No invented code, no secrets.
 - Can the user undo the exercise without losing any of the task's changes?
-- Could the quiz be answered without this task's code? If yes, rewrite it.
+- Could the quiz (apart from review questions) be answered without this task's code? If yes, rewrite it.
+- Does the lesson re-teach something already in memory that isn't `shaky`? If yes, cut it to one line.
 - Under ~1500 words of prose. Beginners stop reading long pages.
 - Interactive elements intact: don't strip the `<script>` block, rename classes, or (in Phase 1) remove the meta refresh.
 
