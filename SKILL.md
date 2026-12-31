@@ -58,7 +58,7 @@ mv -f ".lessons/<filename>.draft.html" ".lessons/<filename>.html"
 In the draft:
 
 - Flip the status banner to done state (template docs show how: add class `done`, change text to "Task complete — final code, quiz, and exercise below"). Remove the `<meta http-equiv="refresh">` tag.
-- Leave concept excerpts the task changed as the "before" picture, and add a short note under each saying what changed and pointing to the final code. For the rest, recheck the line numbers, since your edits may have shifted them. Don't rewrite sections that are still accurate.
+- Leave concept excerpts the task changed as the "before" picture, add "before the change" to the block header, and add a short note under each saying what changed and pointing to the final code. For the rest, recheck the line numbers, since your edits may have shifted them. Don't rewrite sections that are still accurate.
 - Answer the "While you read" prediction prompts inline.
 - Fill and unhide `#phase2`, and delete `#phase2-placeholder`:
   - **The final code**: the new or changed code that matters most, copied from the files as they are now, with real paths, line numbers, and line notes. Trim each block to about 25 lines and use 3 blocks at most. Always include this, even when the concept excerpts didn't change.
