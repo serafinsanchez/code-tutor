@@ -7,7 +7,7 @@
 <!-- TEMPLATE: Replace all [BRACKETED] placeholders. Keep classes, structure, and the script block intact.
      Duplicate .concept, .quiz-q, .annotation, .predict, li, dt/dd blocks as needed.
      PHASE 1 (before coding): fill header, status, summary, plan, concepts, predictions, glossary. Leave #phase2 hidden.
-     PHASE 2 (after coding): edit a draft copy and move it over this file once, so the open tab never loads a half-finished page. Set .status to done, remove meta refresh, answer predictions, fill quiz + try-it, unhide #phase2 (remove the hidden attribute), hide/remove #phase2-placeholder. -->
+     PHASE 2 (after coding): edit a draft copy and move it over this file once, so the open tab never loads a half-finished page. Set .status to done, remove meta refresh, answer predictions, fill final code + quiz + try-it, unhide #phase2 (remove the hidden attribute), hide/remove #phase2-placeholder. -->
 <title>[LESSON TITLE]</title>
 <style>
   :root {
@@ -169,10 +169,27 @@ spans for highlighting. Escape &lt; &gt; &amp; in the code.]</code></pre>
   </section>
 
   <!-- PHASE 1: keep this placeholder visible. PHASE 2: delete it. -->
-  <div class="placeholder" id="phase2-placeholder">Quiz and hands-on exercise will appear here automatically when the agent finishes.</div>
+  <div class="placeholder" id="phase2-placeholder">Final code, quiz, and hands-on exercise will appear here automatically when the agent finishes.</div>
 
   <!-- PHASE 1: leave hidden. PHASE 2: remove the hidden attribute and fill in. -->
   <div id="phase2" hidden>
+
+  <section class="final-code">
+    <h2>The final code</h2>
+    <p>[1-2 sentences: what this code does now, and anything that turned out differently from the plan.]</p>
+    <!-- Duplicate .codeblock if the task's main change spans more than one file (3 blocks at most). -->
+    <div class="codeblock">
+      <div class="codehead">
+        <span>[path/to/changed/file.py] · lines [12-24]</span>
+        <button onclick="toggleAnn(this)">Show line notes</button>
+      </div>
+      <pre><code>[REAL new or changed code, copied from the file after the task finished. Escape &lt; &gt; &amp;.]</code></pre>
+      <div class="annotations">
+        <div class="annotation"><span class="ln">Line 12</span><span>[What this line does and why it matters.]</span></div>
+        <div class="annotation"><span class="ln">Line 15</span><span>[Annotation.]</span></div>
+      </div>
+    </div>
+  </section>
 
   <section>
     <h2>Check your understanding</h2>

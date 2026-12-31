@@ -45,7 +45,7 @@ If a concept is already in memory, don't teach it again from scratch. Give it on
 7. **While you read** — 2 or 3 prediction prompts ("Before the update arrives: what do you think happens if page is 0? Scroll down later to check."). These give the user something active to do while waiting.
 8. **Glossary** — every jargon term used, one sentence each, alphabetized.
 
-Leave the template's quiz and try-it sections in place but inside the `#phase2` container, which starts hidden with the "coming when the task finishes" placeholder visible.
+Leave the template's final code, quiz, and try-it sections in place but inside the `#phase2` container, which starts hidden with the "coming when the task finishes" placeholder visible.
 
 **Open it** (see commands below), then start the actual coding task. Tell the user in one sentence that the lesson is open and covers X while you work.
 
@@ -62,9 +62,10 @@ mv -f ".lessons/<filename>.draft.html" ".lessons/<filename>.html"
 In the draft:
 
 - Flip the status banner to done state (template docs show how: add class `done`, change text to "Task complete — final code, quiz, and exercise below"). Remove the `<meta http-equiv="refresh">` tag.
-- Update any concept code excerpts where the final code differs meaningfully from what you predicted, or add a short "what changed" note under them. Don't rewrite sections that are still accurate.
+- Leave concept excerpts the task changed as the "before" picture, and add a short note under each saying what changed and pointing to the final code. For the rest, recheck the line numbers, since your edits may have shifted them. Don't rewrite sections that are still accurate.
 - Answer the "While you read" prediction prompts inline.
-- Fill and unhide `#phase2`:
+- Fill and unhide `#phase2`, and delete `#phase2-placeholder`:
+  - **The final code**: the new or changed code that matters most, copied from the files as they are now, with real paths, line numbers, and line notes. Trim each block to about 25 lines and use 3 blocks at most. Always include this, even when the concept excerpts didn't change.
   - **Quiz** — 3 to 5 multiple-choice questions with instant feedback (template JS handles it). Questions must reference the actual final code, not textbook trivia. Each wrong answer's feedback (the `.fb` span inside the option) explains why it's wrong. Vary which option is correct.
   - **Review questions**: if memory has concepts from earlier lessons, add 1 or 2 extra questions on them with the "From an earlier lesson" tag. Skip concepts this lesson teaches in full. Pick `shaky` ones first, then the ones with the oldest date. Read the code they refer to first, because it may have changed since. Delete the review block if there are none.
   - **Try it yourself** — one small, safe exercise in this repo with exact file and line, what to observe, and how to undo it by reversing that one edit ("change 20 back to 10"). Never suggest `git checkout`, `restore`, `reset`, or `stash` as the undo: your changes are often still uncommitted, and those commands would delete them.
