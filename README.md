@@ -6,22 +6,21 @@ While the agent works, you read a lesson built from **this repo's actual files a
 
 ## Install
 
-### Cursor (project skill)
+### In one project (Claude Code or Cursor)
+
+Run this from your project's root:
 
 ```bash
-git clone https://github.com/serafinsanchez/code-tutor.git .claude/skills/code-tutor
-# or copy the folder into .cursor/skills/code-tutor for Cursor-native paths
+mkdir -p .claude/skills/code-tutor && curl -fsSL https://github.com/serafinsanchez/code-tutor/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1 -C .claude/skills/code-tutor
 ```
 
-Or download [`code-tutor.skill`](https://github.com/serafinsanchez/code-tutor/releases/latest/download/code-tutor.skill) and import it through Cursor's skill UI.
+This copies plain files, so you can commit the skill and your teammates get it too. Don't `git clone` into a project: git treats the clone as an embedded repository, and teammates end up with an empty folder. For Cursor's own path, use `.cursor/skills/code-tutor` instead. Run the command again to update.
 
-### Claude Code (personal or project)
+In Cursor, you can also download [`code-tutor.skill`](https://github.com/serafinsanchez/code-tutor/releases/latest/download/code-tutor.skill) and import it through the skill UI.
+
+### In all your projects (Claude Code)
 
 ```bash
-# project-local
-mkdir -p .claude/skills && git clone https://github.com/serafinsanchez/code-tutor.git .claude/skills/code-tutor
-
-# personal (~/.claude/skills/)
 git clone https://github.com/serafinsanchez/code-tutor.git ~/.claude/skills/code-tutor
 ```
 
@@ -36,9 +35,9 @@ At the start of any substantive coding task, use the code-tutor skill: generate 
 ## What you get
 
 - **Phase 1 (before coding):** Plan, concept walkthroughs with real code excerpts, prediction prompts, glossary — opened in your browser while the agent works.
-- **Phase 2 (after coding):** Updated excerpts, answered predictions, quiz, and a safe "try it yourself" exercise in the repo.
+- **Phase 2 (after coding):** The final code with line notes, answered predictions, quiz, and a safe "try it yourself" exercise in the repo.
 
-Lessons are saved to `.lessons/` in the project root (add `.lessons/` to `.gitignore` if you don't want them committed).
+Lessons are saved to `.lessons/` in the project root (the skill adds `.lessons/` to your `.gitignore` if the project has one).
 
 ## Contents
 
